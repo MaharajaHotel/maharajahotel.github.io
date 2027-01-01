@@ -80,8 +80,9 @@
   if ('IntersectionObserver' in window && Element.prototype.animate) {
     const motion=matchMedia('(prefers-reduced-motion: no-preference)');
     const revealPhoto=img=>{
+      img.removeAttribute("data-pending");
       if(motion.matches && img.naturalWidth && img.isConnected){
-        img.animate([{opacity:0.25,scale:'1.035'},{opacity:1,scale:'1'}],
+        img.animate([{opacity:0,scale:'1.035'},{opacity:1,scale:'1'}],
           {duration:380,easing:'ease-out'});
       }
     };
@@ -94,7 +95,14 @@
       }
     });
     document.addEventListener('DOMContentLoaded',()=>{
-      document.querySelectorAll('main img[loading="lazy"]').forEach(img=>observer.observe(img));
+      if(!motion.matches)return;
+      document.querySelectorAll('main img[loading="lazy"]').forEach(img=>{
+        // A cached image may already have been painted before deferred scripts ran.
+        const rect=img.getBoundingClientRect();
+        if(img.complete && rect.bottom>0 && rect.top<innerHeight)return;
+        img.setAttribute('data-pending','');
+        observer.observe(img);
+      });
     },{once:true});
   }
   const slides=$('[data-slides]');

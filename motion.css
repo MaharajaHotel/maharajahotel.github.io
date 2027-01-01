@@ -14,6 +14,7 @@
   .hero h1,.page-head h1{animation-delay:.07s}
   .hero-copy p{animation-delay:.13s}
   .hero .action,.stay-wrap{animation-delay:.19s}
+  main img[loading="lazy"][data-pending]{opacity:0}
   .hero-photos img:only-child:not([data-shown]){animation:approach 1.5s var(--settle)}
   #site-header{transition:transform .32s var(--settle)}
   .action,.text-link,.tabs button,.slider-tools button,.viewer-caption button,#site-menu a{transition:color .22s,background-color .25s,border-color .25s,scale .28s var(--settle)}
