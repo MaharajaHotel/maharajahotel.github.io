@@ -53,7 +53,6 @@ address{font-style:normal}
 .quick{position:relative;gap:12px}
 .quick .action{min-height:44px;padding:0 21px;white-space:nowrap;background:var(--ink)}
 #toggle{display:grid;align-content:center;justify-items:center;gap:5px;height:44px;width:44px}
-@media(width > 920px){#toggle,#site-menu{display:none}}
 #toggle span{width:24px;height:2px;background:currentColor}
 #toggle[aria-expanded=true] span:first-child{transform:translateY(7px) rotate(45deg)}
 #toggle[aria-expanded=true] span:nth-child(2){opacity:0}
