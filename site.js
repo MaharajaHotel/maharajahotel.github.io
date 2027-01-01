@@ -76,6 +76,27 @@
       start=null;
     },{passive:true});
   }
+  // Let native lazy loading fetch ahead. Reveal each photo only on its first visit.
+  if ('IntersectionObserver' in window && Element.prototype.animate) {
+    const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+    const revealPhoto=img=>{
+      if(motion.matches && img.naturalWidth && img.isConnected){
+        img.animate([{opacity:0.25,scale:'1.035'},{opacity:1,scale:'1'}],
+          {duration:380,easing:'ease-out'});
+      }
+    };
+    const observer=new IntersectionObserver(entries=>{
+      for(const {target,isIntersecting} of entries){
+        if(!isIntersecting)continue;
+        observer.unobserve(target);
+        if(target.complete)revealPhoto(target);
+        else target.addEventListener('load',()=>revealPhoto(target),{once:true});
+      }
+    });
+    document.addEventListener('DOMContentLoaded',()=>{
+      document.querySelectorAll('main img[loading="lazy"]').forEach(img=>observer.observe(img));
+    },{once:true});
+  }
   const slides=$('[data-slides]');
   if(slides){
     const list=JSON.parse(slides.dataset.slides);

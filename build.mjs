@@ -108,7 +108,9 @@ const dim={
 }
 function imageData(name){
  const [w,h]=dim[name]
- const widths=[600,w]
+ const widths=[600,800]
+ if(['suite','super','restaurant','lounge'].includes(name))widths.push(1040)
+ widths.push(w)
  const url=n=>'assets/photos/'+name+'-'+n+'.webp?v=2'
  return {src:url(w),w,h,set:widths.map(n=>url(n)+' '+n+'w').join(', '),alt:photos[name][1],title:photos[name][0]}
 }
@@ -137,8 +139,8 @@ function layout(key,description,body){
   <link rel="stylesheet" href="style.css?v=18">
   <link rel="stylesheet" href="guest.css?v=3">
   <link rel="stylesheet" href="motion.css?v=6">
-  <script defer src="site.js?v=2"></script>
-  <script defer src="guest.js?v=3"></script>
+  <script defer src="site.js?v=3"></script>
+  <script defer src="guest.js?v=4"></script>
   <script defer src="motion.js?v=4"></script>
 </head>
 <body class="page-${key}">
@@ -209,7 +211,7 @@ render('index','Explore the rooms, restaurant and Madira Bar at Maharaja Hotel o
   </div>
   <section class="wrap discover">
     <h2 class="floral">${sprig}Discover Maharaja${sprig}</h2>
-    <div class="features">${homeCards.map(([page,pic,title])=>`<a href="${page}.html"><div class="feature-img">${photo(pic,'(max-width:680px) 90vw, 30vw')}</div><h3>${title}${icon('arrow')}</h3></a>`).join('')}</div>
+    <div class="features">${homeCards.map(([page,pic,title])=>`<a href="${page}.html"><div class="feature-img">${photo(pic,'(max-width:760px) 90vw, 30vw')}</div><h3>${title}${icon('arrow')}</h3></a>`).join('')}</div>
     <div class="home-note"><p>28 rooms on Suratgarh Road, with free Wi-Fi, on-site parking and 24-hour room service.</p><a class="action secondary" href="facilities.html">See all facilities ${icon('arrow')}</a></div>
   </section>`)
 
