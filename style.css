@@ -107,7 +107,8 @@ address{font-style:normal}
 #stay-search input{position:relative;text-align:left;display:block;max-width:min(150px,100% - 6px);min-height:38px;margin-top:4px;padding-inline:6px;border:1px solid #998360;border-radius:8px;background:#fffdf6}
 #stay-search input::-webkit-date-and-time-value{text-align:left;margin:0}
 #stay-search input::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:pointer}
-#stay-search select{grid-column:2;padding-right:24px}
+#stay-search select{grid-column:2;width:calc(100% - 6px);padding:0 24px 0 6px;border-radius:8px}
+#stay-search select:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 #stay-search .guest-field>.icon:last-child{pointer-events:none;position:absolute;width:17px;bottom:4px;right:16%}
 #stay-search .action{min-height:58px;gap:22px;padding-inline:clamp(20px,2.8vw,44px)}
 .discover{text-align:center;margin-block:var(--space)}
