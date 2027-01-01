@@ -262,7 +262,7 @@
     </div>`;
   }
   // All menu markup below uses only the in-file dish list and integer quantities.
-  const photo = d => `<img class="dish-thumb" src="assets/dishes/${d.i}.webp" width="96" height="96" loading="lazy" alt="">`;
+  const photo = d => `<img class="dish-thumb" src="assets/dishes/${d.i}.webp?v=2" width="96" height="96" loading="lazy" alt="">`;
   const mark = d => `<span class="diet ${d.veg ? '' : 'meat'}" role="img" aria-label="${d.veg ? 'Vegetarian' : 'Non-vegetarian'}"></span>`;
   const categories = [...document.querySelectorAll('#categories button')];
   $('#dishes').innerHTML = categories.slice(1).map(category => `

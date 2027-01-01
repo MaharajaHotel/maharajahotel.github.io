@@ -13,13 +13,13 @@ The three-line menu opens a compact grid of nine pages. Home, Rooms & suites, Di
 
 ## Photos and information
 
-The gallery includes 24 real hotel and dining photos from the project collection, including the supplied Maharaja Suite and Super Deluxe photos. The Deluxe Room uses a representative double-room photograph. The gallery groups rooms, dining and hotel spaces separately. Responsive WebP copies live in `assets/photos/`.
+The gallery includes 24 AI-enhanced hotel and dining photos from the project collection, including the supplied Maharaja Suite and Super Deluxe photos. The Deluxe Room uses a representative double-room photograph. The gallery groups rooms, dining and hotel spaces separately. Responsive WebP copies live in `assets/photos/`.
 
 - [Hotel website](https://mymaharajahotel.com/sgnr/index.html) for room categories, indicative tariffs, facilities, contact details and check-in times.
 - [Google Maps](https://maps.app.goo.gl/NPa35xaKD4rY3LwV9) for the address, location and hotel photo collection.
 - [Google Hotels](https://www.google.com/travel/hotels/entity/CgsIqfn0wYeMtbL9ARAB/reviews?hl=en) for the rating and [MakeMyTrip](https://www.makemytrip.com/hotels/review-of-hotel_maharaja-details-sri_ganganagar.html) for the dated guest review summaries. These values are snapshots.
 
-The sample menu uses separate [credited dish photos](assets/dishes/credits.txt) in the dish list, pairings, shopping cart and final review. They illustrate the dishes and do not show this hotel’s actual servings. Email drafts and copied requests use plain text.
+The sample menu uses separate AI-enhanced [credited dish photos](assets/dishes/credits.txt) in the dish list, pairings, shopping cart and final review. They illustrate the dishes and do not show this hotel’s actual servings. Email drafts and copied requests use plain text.
 
 ## Development
 

@@ -80,13 +80,37 @@ const photos={
  rice:['Biryani','A bowl of spiced rice garnished with onions and nuts'],
  curry:['Curry and chutney','A curry garnished with ginger, served with green chutney and onions']
 }
-const dim={facade:2133,corridor:2133,suite:675,tea:675,sign:675,'suite-angle':676,beds:676,bath:676,entrance:676,desk:676,lobby:676,starter:901,rice:901,curry:799,table:683,dining:683}
+const dim={
+ "bar": [1536,1024],
+ "bath": [1671,941],
+ "beds": [1671,941],
+ "booth": [1536,1024],
+ "corridor": [941,1672],
+ "curry": [1536,1024],
+ "deluxe": [1536,1024],
+ "desk": [1671,941],
+ "dining": [1535,1024],
+ "entrance": [1672,941],
+ "facade": [941,1672],
+ "lobby": [1672,941],
+ "lounge": [1536,1024],
+ "restaurant": [1536,1024],
+ "rice": [1447,1087],
+ "seating": [1536,1024],
+ "sign": [1672,941],
+ "starter": [1447,1087],
+ "suite-angle": [1672,941],
+ "suite": [1672,941],
+ "super": [1536,1024],
+ "table": [1535,1024],
+ "tea": [1672,941],
+ "twin": [1536,1024]
+}
 function imageData(name){
- const w=['table','dining'].includes(name)?1024:1200
+ const [w,h]=dim[name]
  const widths=[600,w]
- if(['restaurant','lounge','suite-angle','lobby'].includes(name))widths.push(1920)
- const url=n=>'assets/photos/'+name+'-'+n+'.webp'
- return {src:url(w),w,h:dim[name]||800,set:widths.map(n=>url(n)+' '+n+'w').join(', '),alt:photos[name][1],title:photos[name][0]}
+ const url=n=>'assets/photos/'+name+'-'+n+'.webp?v=2'
+ return {src:url(w),w,h,set:widths.map(n=>url(n)+' '+n+'w').join(', '),alt:photos[name][1],title:photos[name][0]}
 }
 function photo(name,sizes='(max-width: 760px) 92vw, 46vw',priority=false){
  const a=imageData(name)
@@ -110,11 +134,11 @@ function layout(key,description,body){
   <meta name="description" content="${description}">
   <link rel="icon" href="assets/palace.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=17">
-  <link rel="stylesheet" href="guest.css?v=2">
+  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="guest.css?v=3">
   <link rel="stylesheet" href="motion.css?v=6">
   <script defer src="site.js?v=2"></script>
-  <script defer src="guest.js?v=2"></script>
+  <script defer src="guest.js?v=3"></script>
   <script defer src="motion.js?v=4"></script>
 </head>
 <body class="page-${key}">
@@ -168,7 +192,7 @@ render('index','Explore the rooms, restaurant and Madira Bar at Maharaja Hotel o
      <a class="action secondary" href="#stay-search">${icon('calendar')}Reserve a Room</a>
    </div>
    <div class="panorama">
-     <div class="hero-photos" data-slides='${JSON.stringify(slides)}'>${photo('suite','(max-width:700px) 92vw, 49vw',true)}</div>
+     <div class="hero-photos" data-slides='${JSON.stringify(slides)}'>${photo('suite','(max-width:700px) 126vw, 73vw',true)}</div>
      <div class="slider-tools">
        <a class="slide-caption" aria-live="polite" href="gallery.html">Maharaja Suite</a>
        <div class="slider-controls"><button data-slide="-1" aria-label="Previous view">${icon('prev')}</button><span class="slide-count"><b>01</b><i></i>04</span><button data-slide="1" aria-label="Next view">${icon('next')}</button></div>
@@ -206,7 +230,7 @@ render('rooms','Compare Maharaja Suite, Super Deluxe and Deluxe room photographs
        ${reserve('Reserve this room',name)}
       </div>
      </article>`).join('')}
-    <aside class="fine-print"><p>Photos show representative rooms. Layouts may vary. An additional guest is listed at ₹600 per night. Please check capacity with reception.</p>
+    <aside class="fine-print"><p>AI-enhanced photos show representative rooms. Layouts may vary. An additional guest is listed at ₹600 per night. Please check capacity with reception.</p>
       <a class="text-link" href="facilities.html">Room facilities ${icon('arrow')}</a>
     </aside>
   </div>${lightbox}`)
@@ -215,13 +239,13 @@ const groups=[
  ['Dining',['restaurant','table','dining','booth','lounge','bar','starter','rice','curry']],
  ['Hotel',['facade','sign','entrance','desk','lobby','corridor']]
 ]
-render('gallery','See real photographs of guest rooms, reception, the dining room, Madira Bar and the hotel entrance.',`
-  ${head('Photo gallery','A look inside Maharaja Hotel')}
+render('gallery','See AI-enhanced photographs of guest rooms, reception, the dining room, Madira Bar and the hotel entrance.',`
+  ${head('Photo gallery','AI-enhanced photos of Maharaja Hotel')}
   <div class="wrap collection">
     <div class="tabs" role="group" aria-label="Filter photos">${['All',...groups.map(g=>g[0])].map((s,i)=>`<button type="button" data-filter="${s}" aria-pressed="${!i}">${s}</button>`).join('')}</div>
     <span class="sr" id="live-count" role="status"></span>
     ${groups.map(([name,list],i)=>`<section data-group="${name}"><h2>${['Guest rooms','Dining &amp; bar','Around the hotel'][i]}</h2>
-      <div class="photos">${list.map((pic,j)=>`<figure>${zoomable(pic,'(max-width:600px) 92vw, (max-width:900px) 46vw, 31vw',!i&&!j)}<figcaption>${photos[pic][0]}</figcaption></figure>`).join('')}</div>
+      <div class="photos">${list.map((pic,j)=>`<figure>${zoomable(pic,'(max-width:600px) 92vw, (max-width:920px) 46vw, 31vw',!i&&!j)}<figcaption>${photos[pic][0]}</figcaption></figure>`).join('')}</div>
     </section>`).join('')}
   </div>${lightbox}`)
 render('dining','Visit the restaurant or Madira Bar at Maharaja Hotel in Sri Ganganagar. See the dining spaces and call about a table.',`
@@ -304,4 +328,4 @@ render('contact','Contact Maharaja Hotel reception for reservations, dining, gro
      <a class="text-link" href="location.html">Location &amp; directions ${icon('arrow')}</a>
    </section>
   </div>`)
-render('order','Request in-room dining from Maharaja Hotel reception. Browse dishes and review your room service request.',read('templates/order.html'))
+render('order','Request in-room dining from Maharaja Hotel reception. Browse dishes and review your room service request.',read('templates/order.html').replace('<!-- restaurant-photo -->',photo('restaurant','(max-width:720px) 90vw, 44vw',true)))

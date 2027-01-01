@@ -82,7 +82,7 @@ address{font-style:normal}
 .trim{background:var(--red) url(assets/trim.svg) repeat-x center/auto 100%;height:clamp(24px,2.35vw,40px)}
 .panorama,.room .zoom,.stories .split .zoom,.about-intro .picture,.location .picture,.contact-address .picture,.features .feature-img,#room-service .service-intro img{border-radius:50% 50% 6px 6px/44% 44% 6px 6px;outline:1px solid var(--gold);outline-offset:6px}
 .panorama{position:relative;overflow:hidden;width:47%;aspect-ratio:1.16;background:var(--line);isolation:isolate;touch-action:pan-y pinch-zoom}
-.hero-photos,.hero-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:61% center}
+.hero-photos,.hero-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% center}
 .panorama:after{position:absolute;content:"";inset:40% 0 0;background:linear-gradient(transparent,#150f0ad9);pointer-events:none}
 .panorama :focus-visible,.viewer :focus-visible,.foot :focus-visible{outline-color:#fff5b5}
 .slider-tools,.slider-controls,.slide-count{display:flex;align-items:center}
@@ -173,7 +173,18 @@ address{font-style:normal}
 .photos{gap:32px 22px}
 .photos .zoom{aspect-ratio:1.45}
 .photos figcaption{font-size:17px;font-weight:650;margin-top:11px}
-.photos [data-title="The hotel entrance"] img{object-position:50% 40%}
+.photos [data-title="Maharaja Hotel"] img{object-position:center top}
+[data-group="Hotel"] figure:is(:first-child,:last-child) .zoom{aspect-ratio:3/4}
+@media(min-width:601px) and (max-width:920px){[data-group="Hotel"] figure:last-child{grid-area:1 / 2}}
+@media(min-width:921px){
+ [data-group="Hotel"] figure:is(:first-child,:last-child){grid-row:span 2;display:flex;flex-direction:column}
+ [data-group="Hotel"] figure:last-child{grid-area:1 / -2 / 3 / -1}
+ [data-group="Hotel"] figure:is(:first-child,:last-child) .zoom{flex:1;aspect-ratio:auto}
+ [data-group="Hotel"] figure:is(:first-child,:last-child) img{position:absolute;inset:0}
+}
+@media(min-width:921px){
+ [data-group="Hotel"] .photos{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 .viewer{margin:0;border:0;padding:0;background:#0b1613fa;color:white;width:100%;height:100dvh;max-width:100%;max-height:100dvh;overscroll-behavior:contain}
 .viewer[open]{display:grid;grid-template-rows:auto 1fr auto}
 .viewer-top,.viewer-caption{display:flex;justify-content:space-between;align-items:center;padding:10px 4%;gap:16px}
@@ -190,8 +201,8 @@ address{font-style:normal}
 .facilities .action .icon{width:19px;height:19px;color:inherit}
 .facilities .fine-print{margin-top:0}
 .location{grid-template-columns:.83fr 1fr;padding-bottom:var(--space)}
-.location .picture{aspect-ratio:1.14}
-.location .picture img{object-position:50% 41%}
+.location .picture{aspect-ratio:.82}
+.location .picture img{object-position:50% 35%}
 .where-actions{margin-top:26px}
 .location .call-link{display:flex;margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
 .location button.text-link{margin-top:6px}
@@ -303,7 +314,7 @@ footer{background:var(--sand);color:var(--ink)}
  .guest-reviews .terms{margin:12px 0 22px}
  .review-list article{padding-top:18px}
  .review-list p{margin:7px 0 12px}
- .location .picture{aspect-ratio:1.18}
+ .location .picture{aspect-ratio:.88}
  .where-actions .action{padding-inline:14px;flex:auto;gap:8px;font-size:14px}
  .facilities section{padding-block:26px}
  .facilities ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
