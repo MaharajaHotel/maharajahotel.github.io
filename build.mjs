@@ -110,7 +110,7 @@ function layout(key,description,body){
   <meta name="description" content="${description}">
   <link rel="icon" href="assets/palace.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=${key==='index'?14:13}">
   <link rel="stylesheet" href="guest.css?v=2">
   <link rel="stylesheet" href="motion.css?v=6">
   <script defer src="site.js?v=2"></script>
@@ -165,7 +165,7 @@ render('index','Explore the rooms, restaurant and Madira Bar at Maharaja Hotel o
      <p>Rooms, Restaurant &amp; Madira Bar<br>
        <a class="place" href="location.html">${icon('pin')}Suratgarh Road, Sri Ganganagar</a>
      </p>
-     ${reserve('Reserve a Room')}
+     <a class="action secondary" href="#stay-search">${icon('calendar')}Reserve a Room</a>
    </div>
    <div class="panorama">
      <div class="hero-photos" data-slides='${JSON.stringify(slides)}'>${photo('suite','(max-width:700px) 92vw, 49vw',true)}</div>
@@ -186,7 +186,7 @@ render('index','Explore the rooms, restaurant and Madira Bar at Maharaja Hotel o
   <section class="wrap discover">
     <h2 class="floral">${sprig}Discover Maharaja${sprig}</h2>
     <div class="features">${homeCards.map(([page,pic,title])=>`<a href="${page}.html"><div class="feature-img">${photo(pic,'(max-width:680px) 90vw, 30vw')}</div><h3>${title}${icon('arrow')}</h3></a>`).join('')}</div>
-    <div class="home-note"><p>28 rooms on Suratgarh Road, with free Wi-Fi, on-site parking and 24-hour room service.</p><a class="text-link" href="facilities.html">See all facilities ${icon('arrow')}</a></div>
+    <div class="home-note"><p>28 rooms on Suratgarh Road, with free Wi-Fi, on-site parking and 24-hour room service.</p><a class="action secondary" href="facilities.html">See all facilities ${icon('arrow')}</a></div>
   </section>`)
 
 

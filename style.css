@@ -53,6 +53,7 @@ address{font-style:normal}
 .quick{position:relative;gap:12px}
 .quick .action{min-height:44px;padding:0 21px;white-space:nowrap;background:var(--ink)}
 #toggle{display:grid;align-content:center;justify-items:center;gap:5px;height:44px;width:44px}
+@media(width > 920px){.page-index #toggle,.page-index #site-menu{display:none}}
 #toggle span{width:24px;height:2px;background:currentColor}
 #toggle[aria-expanded=true] span:first-child{transform:translateY(7px) rotate(45deg)}
 #toggle[aria-expanded=true] span:nth-child(2){opacity:0}
@@ -103,7 +104,7 @@ address{font-style:normal}
 #stay-search label>.icon:first-child{grid-row:1/3;width:26px;height:26px;color:var(--red)}
 #stay-search label span{font-size:14px;font-weight:600;color:#676353}
 #stay-search input,#stay-search select{font-weight:700;font-size:17px;border:none;min-width:0;width:100%;background:none;height:31px;line-height:1.3;padding:0;cursor:pointer;appearance:none;-webkit-appearance:none}
-#stay-search input{position:relative;text-align:left;display:block}
+#stay-search input{position:relative;text-align:left;display:block;max-width:min(150px,100% - 6px);min-height:38px;margin-top:4px;padding-inline:6px;border:1px solid #998360;border-radius:8px;background:#fffdf6}
 #stay-search input::-webkit-date-and-time-value{text-align:left;margin:0}
 #stay-search input::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:pointer}
 #stay-search select{grid-column:2;padding-right:24px}
