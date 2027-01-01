@@ -110,7 +110,7 @@ function layout(key,description,body){
   <meta name="description" content="${description}">
   <link rel="icon" href="assets/palace.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=${key==='index'?15:13}">
+  <link rel="stylesheet" href="style.css?v=16">
   <link rel="stylesheet" href="guest.css?v=2">
   <link rel="stylesheet" href="motion.css?v=6">
   <script defer src="site.js?v=2"></script>
